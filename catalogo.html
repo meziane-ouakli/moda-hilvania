@@ -32,12 +32,12 @@
 .tallas{display:flex;flex-wrap:wrap;gap:6px}
 .prenda .meter{margin-top:auto;width:100%}
 .falta{color:var(--realce);font-weight:600;font-size:14px}
-.cesta{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:14px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--base);color:#fff;box-shadow:0 -10px 30px rgb(0 0 0 / .2);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.cesta{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:14px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--base);color:var(--claro);box-shadow:0 -10px 30px rgb(0 0 0 / .2);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 .cesta.on{transform:none;visibility:visible}
 .cesta .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .cesta ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;width:100%;max-height:104px;overflow:auto}
-.cesta li button{font:14px/1.2 var(--sans);min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgb(255 255 255 / .35);background:none;color:#fff;cursor:pointer}
-.cesta li button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.cesta li button{font:14px/1.2 var(--sans);min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgb(59 15 34 / .4);background:none;color:var(--claro);cursor:pointer}
+.cesta li button:focus-visible{outline:3px solid var(--claro);outline-offset:-3px}
 .cesta b{font:600 26px/1 var(--serif)}
 </style>
 </head>

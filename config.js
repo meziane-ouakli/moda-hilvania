@@ -15,7 +15,8 @@ window.NEGOCIO = {
   instagram: "",
   urlPublica: "https://meziane-ouakli.github.io/moda-hilvania",
 
-  colores: { base: "#12372f", acento: "#c4315f", claro: "#ffffff" },
+  // base: fondo de las bandas; claro: texto que va encima (oscuro, porque el rosa es claro)
+  colores: { base: "#f8c3d5", acento: "#b8245a", claro: "#3b0f22" },
 
   horario: [
     { dias: "Lunes a viernes", d: [1, 2, 3, 4, 5], h: ["10:00", "20:30"] },

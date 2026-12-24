@@ -22,15 +22,16 @@ body{background:var(--base);color:var(--claro);display:grid;place-items:center;p
 @keyframes sale{from{opacity:0;transform:translateY(10px) scale(.8)}}
 h1{font-size:clamp(38px,9vw,52px)}
 .tarjeta p{font-size:18px;max-width:30ch}
-.btn.pri{width:100%;min-height:58px;font-size:18px;background:#fff;color:var(--base)}
-.btn.pri svg{color:#f5b301}
+.btn.pri{width:100%;min-height:58px;font-size:18px;background:var(--acento);color:#fff}
+.btn.pri svg{color:#fff}
+.stars{color:var(--acento)}
 .cuenta{font-size:15px;display:flex;align-items:center;gap:10px;justify-content:center;min-height:44px}
 .cuenta button{all:unset;cursor:pointer;text-decoration:underline;padding:10px 4px}
-.cuenta button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cuenta button:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
 .aro{width:22px;height:22px;transform:rotate(-90deg)}
 .aro circle{fill:none;stroke-width:3}
-.aro .pista{stroke:rgb(255 255 255 / .2)}
-.aro .avance{stroke:#fff;stroke-dasharray:57;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.aro .pista{stroke:rgb(59 15 34 / .2)}
+.aro .avance{stroke:var(--claro);stroke-dasharray:57;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
 .ejemplo{margin-top:12px}
 </style>
 </head>
