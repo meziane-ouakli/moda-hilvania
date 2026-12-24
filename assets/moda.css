@@ -1,0 +1,18 @@
+/* Aspecto propio de Hilvania, encima de los estilos compartidos. */
+:root{
+  --base:#12372f;--acento:#c4315f; /* igual que config.js: evita un destello al cargar */
+  --bg:light-dark(#fff,#0b1714);--ink:light-dark(#14211d,#edf3f0);--muted:light-dark(#566660,#a5b8b1);
+  --line:light-dark(#dde6e2,#21352f);--card:light-dark(#eff4f2,#12241f);
+  --realce:light-dark(#b02552,#f58bab);
+  --serif:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+h1,h2{font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+h3{font-weight:600}
+.marca{font-size:26px;font-weight:600}
+.horario tr.hoy td{color:var(--realce)}
+.contacto a svg{color:var(--realce)!important}
+.btn:focus-visible,.nav a:focus-visible,.volver:focus-visible{outline:3px solid var(--realce);outline-offset:3px}
+.dark .btn:focus-visible,.nav a:focus-visible,.volver:focus-visible{outline-color:#fff}
+.muestra{display:grid;place-items:center;background:var(--card);border-radius:14px;padding:22px 16px}
+.muestra svg{width:100%;max-width:210px;height:auto}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:36px 24px}

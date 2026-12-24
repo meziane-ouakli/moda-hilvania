@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Colección · {nombre}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/moda.css">
+<style>
+.cab{padding-bottom:clamp(28px,5vw,48px)}
+.cab .wrap{display:flex;flex-direction:column;gap:14px}
+.cab .volver{font-size:15px;text-decoration:none;align-self:flex-start;padding-block:8px}
+.cuerpo{padding-top:28px;padding-bottom:190px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.op{font:600 15px/1 var(--sans);min-height:44px;min-width:44px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.op:hover{border-color:var(--ink)}
+.op[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.op:focus-visible,.color:focus-visible{outline:3px solid var(--realce);outline-offset:2px}
+.prenda{display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px}
+.prenda .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.prenda h2{font:600 18px/1.3 var(--sans);letter-spacing:0}
+.prenda .precio{font:600 22px/1 var(--serif);white-space:nowrap}
+.colores{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.color{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.color i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px light-dark(#0003,#fff6)}
+.color[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.tallas{display:flex;flex-wrap:wrap;gap:6px}
+.prenda .meter{margin-top:auto;width:100%}
+.falta{color:var(--realce);font-weight:600;font-size:14px}
+.cesta{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:14px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--base);color:#fff;box-shadow:0 -10px 30px rgb(0 0 0 / .2);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.cesta.on{transform:none;visibility:visible}
+.cesta .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.cesta ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;width:100%;max-height:104px;overflow:auto}
+.cesta li button{font:14px/1.2 var(--sans);min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgb(255 255 255 / .35);background:none;color:#fff;cursor:pointer}
+.cesta li button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.cesta b{font:600 26px/1 var(--serif)}
+</style>
+</head>
+<body data-page="carta">
+<header class="band dark cab"><div class="wrap">
+  <a class="volver" href="index.html">← <span data-n="nombre"></span></a>
+  <h1>La colección</h1>
+  <p class="muted">Elige color y talla, y te lo apartamos para que te lo pruebes.</p>
+</div></header>
+<main class="band cuerpo"><div class="wrap">
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de prenda"></div>
+  <div class="rejilla" id="lista"></div>
+  <p class="ejemplo muted" style="margin-top:36px">Catálogo de demostración: tienda, prendas y precios ficticios.</p>
+</div></main>
+<section class="cesta" id="cesta" aria-label="Prendas elegidas"><div class="wrap">
+  <ul id="elegidas"></ul>
+  <div aria-live="polite"><b id="total"></b> <span id="resumen" class="small"></span></div>
+  <a class="btn pri" id="pedir" data-icon="wa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+</div></section>
+
+<script src="config.js"></script><script src="assets/app.js"></script><script src="assets/prendas.js"></script>
+<script>
+{
+  const { N, $, $$, esc, euro, wa } = window.PACK;
+  const P = N.productos, cesta = [];
+  const elec = Object.fromEntries(P.map((p) => [p.id, { color: 0, talla: p.tallas.length === 1 ? p.tallas[0] : null }]));
+
+  $("#filtros").innerHTML = ["Todo", ...new Set(P.map((p) => p.categoria))]
+    .map((c, i) => `<button type="button" class="op" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join("");
+  $("#lista").innerHTML = P.map((p) => `
+    <article class="prenda" id="${esc(p.id)}" data-cat="${esc(p.categoria)}">
+      <div class="muestra">${PRENDA.svg(p.dibujo, p.colores[0][1], esc(p.nombre))}</div>
+      <div class="fila"><h2>${esc(p.nombre)}</h2><span class="precio">${esc(euro(p.precio))}</span></div>
+      <p class="muted small">${esc(p.detalle)}</p>
+      <div class="colores" role="group" aria-label="Color">${p.colores.map(([n, h], i) => `<button type="button" class="color" data-color="${i}" aria-pressed="${!i}" aria-label="${esc(n)}" title="${esc(n)}" style="--c:${esc(h)}"><i></i></button>`).join("")}<span class="small muted nombre-color" style="margin-left:8px">${esc(p.colores[0][0])}</span></div>
+      <div class="tallas" role="group" aria-label="Talla">${p.tallas.map((t) => `<button type="button" class="op" data-talla="${esc(t)}" aria-pressed="${p.tallas.length === 1}">${esc(t)}</button>`).join("")}</div>
+      <span class="falta" role="status"></span>
+      <button type="button" class="btn sec meter">Añadir a mi reserva</button>
+    </article>`).join("");
+
+  const marcar = (botones, b) => botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+
+  $("#filtros").addEventListener("click", (e) => {
+    const b = e.target.closest(".op"); if (!b) return;
+    marcar($$(".op", $("#filtros")), b);
+    $$(".prenda").forEach((a) => { a.hidden = b.dataset.cat !== "Todo" && a.dataset.cat !== b.dataset.cat; });
+  });
+
+  $("#lista").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const art = b.closest(".prenda"), p = P.find((x) => x.id === art.id), el = elec[p.id], falta = $(".falta", art);
+    if (b.dataset.color) {
+      el.color = Number(b.dataset.color);
+      marcar($$(".color", art), b);
+      $(".muestra svg", art).style.setProperty("--c", p.colores[el.color][1]);
+      $(".nombre-color", art).textContent = p.colores[el.color][0];
+    } else if (b.dataset.talla) {
+      el.talla = b.dataset.talla; falta.textContent = "";
+      marcar($$("[data-talla]", art), b);
+    } else if (!el.talla) falta.textContent = "Elige una talla para añadirla.";
+    else {
+      cesta.push({ nombre: p.nombre, color: p.colores[el.color][0], talla: el.talla, precio: p.precio });
+      pintar();
+      b.textContent = "Añadida";
+      clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = "Añadir a mi reserva"; }, 1400);
+    }
+  });
+
+  $("#elegidas").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    cesta.splice(Number(b.dataset.i), 1); pintar();
+  });
+
+  function pintar() {
+    const total = cesta.reduce((t, x) => t + x.precio, 0);
+    const txt = (x) => `${x.nombre}, ${x.color.toLowerCase()}, talla ${x.talla.toLowerCase() === "única" ? "única" : x.talla}`;
+    $("#cesta").classList.toggle("on", cesta.length > 0);
+    $("#elegidas").innerHTML = cesta.map((x, i) => `<li><button type="button" data-i="${i}" aria-label="Quitar ${esc(txt(x))}">${esc(txt(x))} ✕</button></li>`).join("");
+    $("#total").textContent = euro(total);
+    $("#resumen").textContent = `${cesta.length} ${cesta.length === 1 ? "prenda" : "prendas"}`;
+    $("#pedir").href = wa(`Hola ${N.nombre}, ¿me podéis apartar esto para probármelo?\n${cesta.map((x) => `- ${txt(x)} (${euro(x.precio)})`).join("\n")}\nTotal: ${euro(total)}`);
+  }
+  // Las fichas se crean aquí, así que el salto desde la portada se hace a mano.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>

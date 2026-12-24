@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseña · {nombre}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/moda.css">
+<style>
+html,body{height:100%}
+body{background:var(--base);color:var(--claro);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.tarjeta{width:min(100%,440px);text-align:center;display:grid;justify-items:center;gap:18px}
+.marca{font:400 22px/1 var(--serif);opacity:.85}
+.stars{gap:8px;margin-block:8px}
+.stars svg{width:clamp(40px,11vw,52px);height:auto;animation:sale .5s ease both}
+.stars svg:nth-child(2){animation-delay:.08s}.stars svg:nth-child(3){animation-delay:.16s}.stars svg:nth-child(4){animation-delay:.24s}.stars svg:nth-child(5){animation-delay:.32s}
+@keyframes sale{from{opacity:0;transform:translateY(10px) scale(.8)}}
+h1{font-size:clamp(38px,9vw,52px)}
+.tarjeta p{font-size:18px;max-width:30ch}
+.btn.pri{width:100%;min-height:58px;font-size:18px;background:#fff;color:var(--base)}
+.btn.pri svg{color:#f5b301}
+.cuenta{font-size:15px;display:flex;align-items:center;gap:10px;justify-content:center;min-height:44px}
+.cuenta button{all:unset;cursor:pointer;text-decoration:underline;padding:10px 4px}
+.cuenta button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.aro{width:22px;height:22px;transform:rotate(-90deg)}
+.aro circle{fill:none;stroke-width:3}
+.aro .pista{stroke:rgb(255 255 255 / .2)}
+.aro .avance{stroke:#fff;stroke-dasharray:57;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ejemplo{margin-top:12px}
+</style>
+</head>
+<body class="dark" data-page="resena">
+<main class="tarjeta">
+  <a class="marca" href="index.html" data-n="nombre"></a>
+  <div class="stars" aria-hidden="true"></div>
+  <h1>¡Gracias por venir!</h1>
+  <p class="muted">Si te ha gustado, cuéntalo en Google. Te llevamos directo a escribir la reseña.</p>
+  <a class="btn pri" id="ir" data-icon="star" data-href="resenaUrl" rel="noopener">Escribir reseña en Google</a>
+  <div class="cuenta" id="cuenta" hidden>
+    <svg class="aro" viewBox="0 0 22 22" aria-hidden="true"><circle class="pista" cx="11" cy="11" r="9"/><circle class="avance" id="avance" cx="11" cy="11" r="9"/></svg>
+    <span id="txt">Abriendo Google en 4 s</span>
+    <button type="button" id="parar">Quedarme aquí</button>
+  </div>
+  <p id="nota" role="status"></p>
+  <span class="ejemplo">Página de demostración: negocio ficticio.</span>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const { N, $, ICON } = window.PACK;
+  $(".stars").innerHTML = ICON.star.repeat(5);
+
+  // Abre Google solo, tras una cuenta atrás. Dentro de un iframe (vista previa)
+  // no se redirige: Google no se deja abrir dentro de otra página.
+  const enMarco = window.self !== window.top;
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (N.demo) {
+    // Tienda ficticia: no hay ficha de Google a la que ir.
+    $("#ir").href = "#";
+    $("#ir").addEventListener("click", (e) => { e.preventDefault(); $("#nota").textContent = "Es una demo: en la web real, este botón abre tu ficha de Google."; });
+  }
+  if (!N.demo && !enMarco && !sinMovimiento) {
+    let s = 4, t;
+    $("#cuenta").hidden = false;
+    const paso = () => {
+      $("#txt").textContent = `Abriendo Google en ${s} s`;
+      $("#avance").style.strokeDashoffset = String(57 - (57 * (4 - s)) / 4);
+      if (s-- <= 0) { clearInterval(t); location.href = N.resenaUrl; }
+    };
+    paso();
+    t = setInterval(paso, 1000);
+    $("#parar").addEventListener("click", () => { clearInterval(t); $("#cuenta").hidden = true; });
+  }
+}
+</script>
+</body>
+</html>
